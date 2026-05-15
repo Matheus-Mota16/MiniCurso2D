@@ -6,12 +6,21 @@ public class playerController : MonoBehaviour
 
     public float speed;
     public float jumpForce;
-
     public bool isLookleft;
+
+    private Animator playerAnimator;
+
+    public Transform groundCheck;
+
+    private bool isGrounded;
+
+
 
     void Start()
     {
         playerRb = GetComponent<Rigidbody2D>();
+
+        playerAnimator = GetComponent<Animator>();
     }
 
     void Update()
@@ -29,12 +38,19 @@ public class playerController : MonoBehaviour
 
         float speedY = playerRb.linearVelocity.y;
 
-        if (Input.GetButtonDown("Jump"))
+        if (Input.GetButtonDown("Jump") && isGrounded == true)
         {
             playerRb.AddForce(new Vector2(0f, jumpForce));
         }
 
         playerRb.linearVelocity = new Vector2(h * speed, speedY);
+
+        playerAnimator.SetInteger("h", (int)h);
+    }
+
+    private void FixedUpdate()
+    {
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.02f);
     }
 
     void Flip()
